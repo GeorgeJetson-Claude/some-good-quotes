@@ -85,10 +85,10 @@
     <h1><span>some good</span></h1>
     <p>Get Free Quotes For Absolutely Anything</p>
     
-    <form id="lead-form">
+    <form id="lead-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
         <div class="form-group">
             <label for="category">What do you need a quote for?</label>
-            <select id="category" required>
+            <select id="category" name="category" required>
                 <option value="">Select a category...</option>
                 <option value="automotive">Automotive & Vehicles</option>
                 <option value="home-improvement">Home Improvement & Repair</option>
@@ -100,12 +100,12 @@
 
         <div class="form-group">
             <label for="details">Project Details</label>
-            <input type="text" id="details" placeholder="Describe what you need in a few words..." required>
+            <input type="text" id="details" name="details" placeholder="Describe what you need in a few words..." required>
         </div>
 
         <div class="form-group">
             <label for="email">Your Email Address</label>
-            <input type="email" id="email" placeholder="name@example.com" required>
+            <input type="email" id="email" name="email" placeholder="name@example.com" required>
         </div>
 
         <button type="submit">Get My Free Quotes</button>
@@ -113,9 +113,9 @@
 </div>
 
 <script>
+    // Formspree will handle submission, but keep JS for potential enhancements
     document.getElementById('lead-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        alert('Looking good! Your quote request has been submitted.');
+        // No preventDefault - let Formspree handle it
     });
 </script>
 
